@@ -1,115 +1,1675 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Becules • Last-Minute ISC Physics Prep</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Becules — Last-Minute Visual Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-dark: #0b0e11;
+      --bg-dark-card: #12161b;
+      --neon-green: #14f15c;
+      --neon-green-hover: #0ed650;
+      --text-dark: #0f1419;
+      --text-muted: #536471;
+      --text-light: #f8fafc;
+      --text-light-muted: #94a3b8;
+      --border-light: #e2e8f0;
+      --border-dark: #1e293b;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+    }
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: ['class', '[data-theme="dark"]'],
-            theme: {
-                extend: {
-                    colors: {
-                        teal: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Icons & Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    html {
+      scroll-behavior: smooth;
+    }
 
-    <!-- External Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f1f5f9;
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .choose-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b0e11;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .choose-pill:hover {
+      background: #1e242b;
+      transform: translateY(-1px);
+    }
+
+    .menu-trigger {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: var(--text-dark);
+      transition: background 0.15s ease;
+    }
+
+    .menu-trigger:hover {
+      background: #f1f5f9;
+    }
+
+    /* ================= PAGE VIEWS ================= */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .container-narrow {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-section {
+      background: #000000;
+      color: #ffffff;
+      padding-top: 56px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px 44px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .green-dot {
+      color: var(--neon-green);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: #d1d5db;
+      max-width: 520px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--neon-green);
+      color: #051b0c;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 30px;
+      border-radius: var(--radius-pill);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-neon:hover {
+      background: var(--neon-green-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Dice Banner Visual */
+    .hero-visual {
+      position: relative;
+      height: 290px;
+      background: radial-gradient(circle at 50% 25%, #84a938 0%, #4d6b1d 55%, #1e2d0b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 34px;
+      box-shadow: inset 0 24px 36px -10px #000000;
+    }
+
+    .dice-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .die-cube {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(145deg, #ffffff 0%, #e5e7eb 100%);
+      border-radius: 14px;
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.45), inset 0 2px 3px #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 2rem;
+      color: #0f1419;
+      position: relative;
+    }
+
+    .die-cube.tilted {
+      height: 76px;
+      transform: rotate(-8deg) translateY(-6px);
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 4px;
+      background: linear-gradient(165deg, #ffffff 48%, #d1d5db 52%);
+    }
+
+    .die-face-top {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f1419;
+    }
+
+    .die-face-bottom {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1f2937;
+      transform: scaleY(0.75);
+    }
+
+    .finger-tip {
+      position: absolute;
+      top: -85px;
+      left: -34px;
+      width: 58px;
+      height: 105px;
+      background: linear-gradient(135deg, #d99b82 0%, #b86f56 100%);
+      border-radius: 30px;
+      transform: rotate(-28deg);
+      box-shadow: 4px 10px 20px rgba(0, 0, 0, 0.35);
+      z-index: 1;
+    }
+
+    .dice-reflection {
+      width: 296px;
+      height: 22px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), transparent);
+      filter: blur(4px);
+      margin-top: 2px;
+    }
+
+    /* ================= HOW IT WORKS ================= */
+    .section-block {
+      padding: 68px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 32px;
+    }
+
+    .steps-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      position: relative;
+    }
+
+    .steps-timeline::before {
+      content: "";
+      position: absolute;
+      left: 33px;
+      top: 34px;
+      bottom: 34px;
+      width: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ecfdf3;
+      border: 1px solid #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #0f1419;
+    }
+
+    .step-circle.active-green {
+      background: var(--neon-green);
+      border-color: var(--neon-green);
+    }
+
+    .step-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .step-heading {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+    }
+
+    /* ================= LOVED BY STUDENTS AT (LETTERS ONLY) ================= */
+    .boards-section {
+      padding: 56px 0;
+      text-align: center;
+      background: #fafafa;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .boards-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 28px 48px;
+      margin-bottom: 24px;
+    }
+
+    .boards-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px 48px;
+    }
+
+    .board-text-item {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+
+    .board-text-item.ncert-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.55rem;
+      letter-spacing: 0.08em;
+      color: #0f1419;
+    }
+
+    /* ================= WHAT'S BECULES ================= */
+    .whats-title {
+      font-size: clamp(2rem, 4.5vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .whats-copy {
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+
+    /* ================= FAQS ================= */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .faq-item p {
+      font-size: 1.02rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    /* ================= CONTRIBUTE CARD ================= */
+    .contribute-wrapper {
+      padding: 28px 20px 72px;
+    }
+
+    .contribute-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #0b0e11;
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 40px 28px;
+      box-shadow: 0 24px 48px rgba(11, 14, 17, 0.16);
+    }
+
+    .contribute-eyebrow {
+      color: var(--neon-green);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .contribute-title {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .contribute-desc {
+      color: #d1d5db;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .contribute-perks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .contribute-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.98rem;
+      color: #f1f5f9;
+    }
+
+    .check-green {
+      color: var(--neon-green);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contribute-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contribute-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      background: #ffffff;
+      color: #0f1419;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .contribute-input::placeholder {
+      color: #64748b;
+    }
+
+    .file-drop-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px dashed #475569;
+      background: #141920;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .file-drop-label:hover {
+      border-color: var(--neon-green);
+    }
+
+    .btn-contribute {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--neon-green);
+      color: #051b0c;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 16px 24px;
+      border-radius: 14px;
+      margin-top: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-contribute:hover {
+      background: var(--neon-green-hover);
+    }
+
+    .contribute-footnote {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 14px;
+    }
+
+    .contribute-footnote a {
+      text-decoration: underline;
+      color: #cbd5e1;
+    }
+
+    /* ================= DARK PAGES (IN THE WORKS & ABOUT) ================= */
+    .dark-page-shell {
+      background: #121212;
+      color: #ffffff;
+      min-height: calc(100vh - 140px);
+      padding: 56px 22px 80px;
+    }
+
+    .in-works-container {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 24px;
+    }
+
+    .in-works-container.hidden-until-chosen {
+      visibility: hidden;
+    }
+
+    .in-works-badge {
+      display: inline-block;
+      background: rgba(20, 241, 92, 0.12);
+      color: var(--neon-green);
+      border: 1px solid rgba(20, 241, 92, 0.3);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .in-works-illustration {
+      max-width: 300px;
+      margin: 0 auto 24px;
+    }
+
+    .in-works-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .in-works-sub {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* About Page Styling */
+    .about-shell {
+      background: #0d100e;
+      color: #ffffff;
+      min-height: calc(100vh - 140px);
+      padding: 48px 22px 76px;
+    }
+
+    .about-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .about-header-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .about-brand-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-brand-name {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .about-brand-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #22c55e;
+      margin-top: 4px;
+    }
+
+    .about-hero-heading {
+      font-size: clamp(1.95rem, 5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .about-body-text {
+      color: #d1d5db;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .about-trust-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 36px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #262c28;
+      position: relative;
+    }
+
+    .about-trust-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 64px;
+      height: 3px;
+      background: var(--neon-green);
+    }
+
+    .trust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: 28px 0 36px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--neon-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .trust-item h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .trust-item p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .about-goal-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid #2d3530;
+      border-radius: 16px;
+      padding: 20px 22px;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* Privacy & Terms Page */
+    .legal-shell {
+      padding: 56px 22px 80px;
+      background: #ffffff;
+    }
+
+    .legal-shell h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .legal-shell h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 24px 0 8px;
+    }
+
+    .legal-shell p {
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 52px 22px 36px;
+      color: var(--text-dark);
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .footer-tagline {
+      color: #334155;
+      font-size: 1.02rem;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-links-grid a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #1e293b;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links-grid a:hover {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      font-size: 0.92rem;
+      color: #64748b;
+    }
+
+    .footer-bottom a:hover {
+      color: #0f1419;
+    }
+
+    /* ================= NAVIGATION DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 25, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(340px, 88vw);
+      height: 100vh;
+      background: #ffffff;
+      z-index: 70;
+      padding: 18px 22px;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.12);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 22px;
+    }
+
+    .drawer-cta {
+      width: 100%;
+      background: #0b0e11;
+      color: var(--neon-green);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .drawer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 10px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .drawer-nav-btn:hover {
+      background: #f1f5f9;
+    }
+
+    /* ================= CHANGE CLASS MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 14, 17, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .class-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.24);
+      animation: popDown 0.18s ease-out;
+    }
+
+    @keyframes popDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .class-modal-header {
+      background: #f8fafc;
+      padding: 18px 24px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .class-modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .class-modal-body {
+      padding: 24px;
+    }
+
+    .selector-group-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .select-tile {
+      height: 54px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .select-tile:hover {
+      border-color: #0b0e11;
+    }
+
+    .select-tile.selected {
+      background: #0b0e11;
+      color: #ffffff;
+      border-color: #0b0e11;
+      box-shadow: 0 6px 14px rgba(11, 14, 17, 0.22);
+    }
+
+    .btn-change-confirm {
+      width: 100%;
+      background: #0b0e11;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      padding: 16px;
+      border-radius: var(--radius-pill);
+      transition: background 0.15s ease;
+    }
+
+    .btn-change-confirm:hover {
+      background: #1e293b;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200 antialiased">
+<body>
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#0c1220]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 transition-colors">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between h-16">
-                <!-- Brand Logo -->
-                <div class="flex items-center space-x-3 cursor-pointer select-none" onclick="navigateTo('home')">
-                    <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-                        Becules<span class="text-teal-600 dark:text-teal-400">.</span>
-                    </span>
-                    <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800">
-                        Physics Hub
-                    </span>
-                </div>
+  <!-- ================= GLOBAL TOP HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-logo" onclick="navigateTo('home')" title="Go to Home">
+        <svg width="28" height="34" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L32 10V20L24 22L32 24V34L18 42L4 34V24L12 22L4 20V10L18 2Z" stroke="#0b0e11" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M11 22H25" stroke="#0b0e11" stroke-width="5"/>
+        </svg>
+        <span>Becules</span>
+      </div>
 
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <button id="nav-home" onclick="navigateTo('home')" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition">Home</button>
-                    <button id="nav-resources" onclick="navigateTo('resources')" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition">Study & Practice</button>
-                    <button id="nav-about" onclick="navigateTo('about')" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition">About Us</button>
-                    <button id="nav-contribute" onclick="navigateTo('contribute')" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition">Contribute</button>
-                    
-                    <!-- Theme Toggle -->
-                    <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Theme">
-                        <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
-                    </button>
-                </nav>
+      <div class="header-actions">
+        <button class="choose-pill" id="headerChooseBtn" onclick="openClassModal(false)">
+          <span id="headerChooseText">Choose</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 10l5 5 5-5z"/>
+          </svg>
+        </button>
 
-                <!-- Mobile Action Controls -->
-                <div class="md:hidden flex items-center space-x-2">
-                    <button onclick="toggleTheme()" class="p-2 text-slate-600 dark:text-slate-300">
-                        <i id="mobile-theme-icon" class="fa-solid fa-moon"></i>
-                    </button>
-                    <button onclick="toggleMobileMenu()" class="p-2 text-slate-600 dark:text-slate-300">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
+        <button class="menu-trigger" onclick="openDrawer()" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= VIEW 1: HOME PAGE ================= -->
+  <main id="view-home" class="page-view active">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Last-minute<br>preparation<span class="green-dot">.</span></h1>
+        <p class="hero-subtitle">Skip the textbook slog. Learn properly with key concepts and top exam questions in under 15 minutes.</p>
+        <button class="btn-neon" onclick="navigateTo('last-minute')">
+          <span>Learn now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-visual">
+        <div class="dice-row">
+          <div class="finger-tip"></div>
+          <div class="die-cube tilted">
+            <span class="die-face-top">LEARN</span>
+            <span class="die-face-bottom">DO</span>
+          </div>
+          <div class="die-cube">I</div>
+          <div class="die-cube">N</div>
+          <div class="die-cube">G</div>
+        </div>
+        <div class="dice-reflection"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-block">
+      <div class="container-narrow">
+        <div class="eyebrow">HOW IT WORKS</div>
+        <div class="steps-timeline">
+          <div class="step-item">
+            <div class="step-circle">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
             </div>
+            <div>
+              <div class="step-meta">STEP 1</div>
+              <div class="step-heading">Pick a topic</div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-circle">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="step-meta">STEP 2</div>
+              <div class="step-heading">Click Last-Minute Prep</div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-circle active-green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div>
+              <div class="step-meta">STEP 3</div>
+              <div class="step-heading">Click Practice</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loved By Students At (Top: NCERT, CISCE | Bottom: CBSE, ICSE, ISC) -->
+    <section class="boards-section">
+      <div class="container-narrow">
+        <div class="eyebrow">LOVED BY STUDENTS AT</div>
+
+        <div class="boards-top-row">
+          <span class="board-text-item ncert-text">NCERT</span>
+          <span class="board-text-item">CISCE</span>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1220] px-4 pt-3 pb-5 space-y-2">
-            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">Home</button>
-            <button onclick="navigateTo('resources'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">Study & Practice</button>
-            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">About Us</button>
-            <button onclick="navigateTo('contribute'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">Contribute</button>
+        <div class="boards-bottom-row">
+          <span class="board-text-item" style="font-size: 1.9rem;">CBSE</span>
+          <span class="board-text-item" style="font-size: 1.9rem;">ICSE</span>
+          <span class="board-text-item" style="font-size: 1.9rem;">ISC</span>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- Main Dynamic Content Region -->
-    <main id="main-content" class="flex-grow"></main>
+    <!-- What's Becules? -->
+    <section class="section-block">
+      <div class="container-narrow">
+        <h2 class="whats-title">What’s Becules?</h2>
+        <p class="whats-copy">
+          Becules is a last-minute learning app that turns complex topics into quick, visual presentations—so you can skip the textbook slog and master high-yield concepts in minutes.
+        </p>
+      </div>
+    </section>
 
-    <!-- Toast Popup Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center space-x-2 transition-all">
-        <span id="toast-message">Notification</span>
+    <!-- FAQs About Becules -->
+    <section id="faqs-section" class="section-block" style="padding-top: 12px;">
+      <div class="container-narrow">
+        <div class="eyebrow">FAQS ABOUT BECULES</div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How do I learn so fast with Becules?</h3>
+            <p>You pick your topic and open our Last-Minute Preparation mode. Instead of dense textbook chapters, Becules gives you bite-sized, visual presentations that highlight only high-yield concepts and key formulas. You grasp the core ideas in minutes, then lock them in right away using our Practice questions.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Is Becules suitable if I haven’t started studying yet?</h3>
+            <p>Yes. Becules is built specifically for urgent, last-minute prep when you are starting from scratch. Every presentation breaks complex topics down from the basics using simple visuals and clear steps, so you can build confidence fast even right before an exam or deadline.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What makes Becules different from watching videos or reading notes?</h3>
+            <p>Long video lectures take hours to finish, and raw notes are often messy or hard to follow under pressure. Becules combines the speed of summary sheets with the clarity of visual slides. You move at your own pace, skip what you already know, and focus strictly on exam-ready concepts.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What happens when I click “Practice” after a presentation?</h3>
+            <p>Once you finish a Last-Minute Preparation deck, clicking Practice launches a quick set of targeted exam questions for that exact topic. It tests your understanding immediately so you can spot weak areas and fix them before your actual test.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Can I use Becules on my phone right before an exam?</h3>
+            <p>Yes. Becules is designed to work seamlessly on both mobile and desktop. Whether you are revising on the bus, sitting outside the exam hall, or doing a late-night study sprint at your desk, every presentation and quiz loads fast and fits your screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contribute / Share Resources Card -->
+    <section id="contribute-section" class="contribute-wrapper">
+      <div class="contribute-card">
+        <div class="contribute-eyebrow">CONTRIBUTE · SHARE ON BECULES</div>
+        <h2 class="contribute-title">Have great notes or resources?<br>Share them on Becules.</h2>
+        <p class="contribute-desc">Turn your best study materials into bite-sized presentations. Help thousands of students master tough topics right before their exams.</p>
+
+        <ul class="contribute-perks">
+          <li><span class="check-green">✓</span><span>Upload your class notes, cheat sheets, or slide decks in seconds</span></li>
+          <li><span class="check-green">✓</span><span>We convert them into clean, last-minute visual lessons</span></li>
+          <li><span class="check-green">✓</span><span>Get featured as a top contributor across your subject</span></li>
+        </ul>
+
+        <form class="contribute-form" onsubmit="handleResourceSubmit(event)">
+          <input type="text" id="resTitle" class="contribute-input" placeholder="Material title / Class & Subject (e.g., Class 10 CBSE Physics Notes)" required />
+          <input type="email" id="resSenderEmail" class="contribute-input" placeholder="Your email address" required />
+          <label class="file-drop-label" for="resFile">
+            <span id="resFileLabel">Attach notes, PDF, or slides (optional)</span>
+            <span style="color: var(--neon-green); font-weight: 700;">Browse</span>
+          </label>
+          <input type="file" id="resFile" style="display: none;" onchange="updateFileLabel(this)" />
+
+          <button type="submit" class="btn-contribute">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 12 15 15"/>
+            </svg>
+            <span>Contribute Resources</span>
+          </button>
+        </form>
+
+        <p class="contribute-footnote">
+          Opens Gmail directly so you can attach and send your materials straight to our team. <a href="#" onclick="navigateTo('privacy'); return false;">Privacy</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW 2: LAST-MINUTE PREP ================= -->
+  <section id="view-last-minute" class="page-view dark-page-shell">
+    <div id="lastMinuteContent" class="in-works-container">
+      <div id="lastMinuteClassTag" class="in-works-badge" style="display: none;"></div>
+      <div class="in-works-illustration">
+        <!-- Isometric Robot & Blueprint SVG matching "In the Works" -->
+        <svg viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="160" cy="222" rx="126" ry="22" fill="#1e2226"/>
+          <!-- Desk -->
+          <path d="M62 142L122 112L172 137L112 167L62 142Z" fill="#b08968"/>
+          <path d="M62 142L112 167V204L62 179V142Z" fill="#7f5539"/>
+          <path d="M112 167L172 137V174L112 204V167Z" fill="#9c6644"/>
+          <!-- Laptop -->
+          <path d="M88 126L118 111L136 120L106 135L88 126Z" fill="#cbd5e1"/>
+          <path d="M88 94L118 79V111L88 126V94Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="94" y1="102" x2="110" y2="94" stroke="#14f15c" stroke-width="2.5"/>
+          <line x1="94" y1="110" x2="106" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- Blueprint -->
+          <path d="M126 184L178 158L216 177L164 203L126 184Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+          <!-- Crane -->
+          <path d="M186 48V154" stroke="#d97706" stroke-width="6"/>
+          <path d="M150 62L224 44" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="162" y1="60" x2="162" y2="96" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Puzzle piece -->
+          <rect x="148" y="92" width="28" height="28" rx="6" fill="#22c55e"/>
+          <!-- Gear -->
+          <circle cx="192" cy="148" r="20" stroke="#cbd5e1" stroke-width="7" stroke-dasharray="7 5"/>
+          <!-- Cute Robot -->
+          <rect x="218" y="132" width="34" height="32" rx="8" fill="#e2e8f0"/>
+          <rect x="220" y="102" width="30" height="24" rx="7" fill="#f8fafc"/>
+          <rect x="224" y="108" width="22" height="12" rx="4" fill="#0f172a"/>
+          <circle cx="230" cy="114" r="2" fill="#14f15c"/>
+          <circle cx="240" cy="114" r="2" fill="#14f15c"/>
+          <!-- Hardhat -->
+          <path d="M218 103C218 93 252 93 252 103H218Z" fill="#facc15"/>
+          <!-- Lightbulb -->
+          <circle cx="236" cy="64" r="11" fill="#fde047"/>
+          <rect x="232" y="75" width="8" height="5" rx="2" fill="#94a3b8"/>
+        </svg>
+      </div>
+      <h1 class="in-works-title">In the Works</h1>
+      <p class="in-works-sub">Our team is actively working on this. Stay tuned.</p>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 3: PRACTICE ================= -->
+  <section id="view-practice" class="page-view dark-page-shell">
+    <div id="practiceContent" class="in-works-container">
+      <div id="practiceClassTag" class="in-works-badge" style="display: none;"></div>
+      <div class="in-works-illustration">
+        <svg viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="160" cy="222" rx="126" ry="22" fill="#1e2226"/>
+          <path d="M62 142L122 112L172 137L112 167L62 142Z" fill="#b08968"/>
+          <path d="M62 142L112 167V204L62 179V142Z" fill="#7f5539"/>
+          <path d="M112 167L172 137V174L112 204V167Z" fill="#9c6644"/>
+          <path d="M88 126L118 111L136 120L106 135L88 126Z" fill="#cbd5e1"/>
+          <path d="M88 94L118 79V111L88 126V94Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="94" y1="102" x2="110" y2="94" stroke="#14f15c" stroke-width="2.5"/>
+          <line x1="94" y1="110" x2="106" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M126 184L178 158L216 177L164 203L126 184Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+          <path d="M186 48V154" stroke="#d97706" stroke-width="6"/>
+          <path d="M150 62L224 44" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="162" y1="60" x2="162" y2="96" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="148" y="92" width="28" height="28" rx="6" fill="#22c55e"/>
+          <circle cx="192" cy="148" r="20" stroke="#cbd5e1" stroke-width="7" stroke-dasharray="7 5"/>
+          <rect x="218" y="132" width="34" height="32" rx="8" fill="#e2e8f0"/>
+          <rect x="220" y="102" width="30" height="24" rx="7" fill="#f8fafc"/>
+          <rect x="224" y="108" width="22" height="12" rx="4" fill="#0f172a"/>
+          <circle cx="230" cy="114" r="2" fill="#14f15c"/>
+          <circle cx="240" cy="114" r="2" fill="#14f15c"/>
+          <path d="M218 103C218 93 252 93 252 103H218Z" fill="#facc15"/>
+          <circle cx="236" cy="64" r="11" fill="#fde047"/>
+          <rect x="232" y="75" width="8" height="5" rx="2" fill="#94a3b8"/>
+        </svg>
+      </div>
+      <h1 class="in-works-title">In the Works</h1>
+      <p class="in-works-sub">Our team is actively working on this. Stay tuned.</p>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 4: ABOUT BECULES ================= -->
+  <section id="view-about" class="page-view about-shell">
+    <div class="about-inner">
+      <div class="about-header-lockup">
+        <svg width="42" height="50" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L32 10V20L24 22L32 24V34L18 42L4 34V24L12 22L4 20V10L18 2Z" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M11 22H25" stroke="#ffffff" stroke-width="5"/>
+        </svg>
+        <div class="about-brand-stack">
+          <span class="about-brand-name">Becules</span>
+          <span class="about-brand-sub">ABOUT BECULES</span>
+        </div>
+      </div>
+
+      <h1 class="about-hero-heading">Fast, focused revision for CBSE &amp; ICSE board exams.</h1>
+
+      <p class="about-body-text">
+        Becules helps CBSE (NCERT) and ICSE &amp; ISC (CISCE) students revise faster, retain more, and walk into board exams with confidence.
+      </p>
+      <p class="about-body-text">
+        When exams are right around the corner, students don’t need longer lectures or thicker textbooks—they need clear, accurate revision focused on what actually gets tested.
+      </p>
+      <p class="about-body-text">
+        We built Becules to solve last-minute exam overwhelm by turning bulky NCERT and CISCE syllabi into structured, high-yield study material you can cover in hours instead of weeks.
+      </p>
+
+      <h2 class="about-trust-heading">Why Students &amp; Parents Trust Becules</h2>
+
+      <div class="trust-list">
+        <div class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <polyline points="10 12 11.5 13.5 15 10"/>
+          </svg>
+          <div>
+            <h3>Strictly Board-Aligned</h3>
+            <p>Every topic follows the latest NCERT (CBSE) and CISCE (ICSE &amp; ISC) syllabus and official marking schemes.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="13" r="8"/>
+            <polyline points="13 9 11 13 15 13 13 17"/>
+            <line x1="10" y1="2" x2="16" y2="2"/>
+          </svg>
+          <div>
+            <h3>Built for Final-Stretch Revision</h3>
+            <p>Crisp chapter summaries, key concepts, formulas, and frequently asked board patterns without unnecessary fluff.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <polyline points="9 15 11 17 15 13"/>
+          </svg>
+          <div>
+            <h3>Exam-Focused Accuracy</h3>
+            <p>Crafted and reviewed with board exam standards in mind so students learn how to write high-scoring answers under time pressure.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-goal-box">
+        At Becules, our goal is simple: take the panic out of last-minute prep and help every student perform at their best on exam day.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 5: PRIVACY POLICY & TERMS ================= -->
+  <section id="view-privacy" class="page-view legal-shell">
+    <div class="container-narrow">
+      <h1>Privacy Policy &amp; Terms of Service</h1>
+      <p>Effective Year: 2026</p>
+
+      <h2>1. Information We Collect</h2>
+      <p>Becules keeps learning simple. When you select your board (CBSE or ICSE) and class (6th–12th), that preference is stored locally in your browser so you don't have to re-select it every session. When you choose to contribute study materials, your email and files are sent directly via Gmail.</p>
+
+      <h2>2. How We Use Study Contributions</h2>
+      <p>Notes, slide decks, and study guides submitted by students and educators are reviewed by our content team to create structured, syllabus-aligned visual presentations for the Becules community.</p>
+
+      <h2>3. Educational Use</h2>
+      <p>All study materials on Becules are designed as high-yield exam revision aids aligned with NCERT and CISCE curricula.</p>
+    </div>
+  </section>
+
+  <!-- ================= GLOBAL FOOTER (EVERY PAGE) ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand" onclick="navigateTo('home')">
+        <svg width="24" height="30" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L32 10V20L24 22L32 24V34L18 42L4 34V24L12 22L4 20V10L18 2Z" stroke="#0b0e11" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M11 22H25" stroke="#0b0e11" stroke-width="5"/>
+        </svg>
+        <span>Becules<sup style="font-size: 0.6rem;">TM</sup></span>
+      </div>
+
+      <p class="footer-tagline">
+        Last-minute visual learning. Master any topic in minutes. Stop wasting hours reading dense textbooks before an exam.
+      </p>
+
+      <div class="footer-links-grid">
+        <a href="#" onclick="navigateTo('last-minute'); return false;">Topics</a>
+        <a href="#" onclick="jumpToHomeSection('how-it-works'); return false;">How It Works</a>
+        <a href="#" onclick="navigateTo('last-minute'); return false;">Last-Minute Prep</a>
+        <a href="#" onclick="navigateTo('last-minute'); return false;">Study Guides</a>
+        <a href="#" onclick="navigateTo('practice'); return false;">Practice</a>
+        <a href="#" onclick="jumpToHomeSection('faqs-section'); return false;">FAQs</a>
+        <a href="#" onclick="jumpToHomeSection('contribute-section'); return false;">Contribute</a>
+        <a href="#" onclick="navigateTo('about'); return false;">About Us</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Becules.</span>
+        <a href="#" onclick="navigateTo('privacy'); return false;">Terms of Service</a>
+        <a href="#" onclick="navigateTo('privacy'); return false;">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OUT MENU DRAWER ================= -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Site Navigation">
+    <div class="drawer-top">
+      <div class="brand-logo" onclick="navigateTo('home'); closeDrawer();">
+        <svg width="26" height="32" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L32 10V20L24 22L32 24V34L18 42L4 34V24L12 22L4 20V10L18 2Z" stroke="#0b0e11" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M11 22H25" stroke="#0b0e11" stroke-width="5"/>
+        </svg>
+        <span>Becules</span>
+      </div>
+      <button class="menu-trigger" onclick="closeDrawer()" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </div>
 
-    <!-- Minimal Clean Footer -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1220] py-8 transition-colors">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                Becules • Built for Last-Minute Revision by students of Ida Scudder School (Batch of 2028)
-            </p>
-            <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Open-Source • Free Forever • No Ads</p>
-        </div>
-    </footer>
+    <button class="drawer-cta" onclick="navigateTo('last-minute'); closeDrawer();">Learn Now</button>
 
-    <!-- App JavaScript -->
-    <script src="script.js"></script>
+    <nav class="drawer-nav-list">
+      <button class="drawer-nav-btn" onclick="navigateTo('last-minute'); closeDrawer();">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/>
+          <polyline points="12 9 10 13 14 13 12 17"/>
+          <line x1="9" y1="2" x2="15" y2="2"/>
+        </svg>
+        <span>Last Minute</span>
+      </button>
+
+      <button class="drawer-nav-btn" onclick="navigateTo('practice'); closeDrawer();">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>Practice</span>
+      </button>
+
+      <button class="drawer-nav-btn" onclick="navigateTo('about'); closeDrawer();">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>About</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ================= CHANGE CLASS MODAL POPUP ================= -->
+  <div id="classModalBackdrop" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="class-modal" role="dialog" aria-modal="true" aria-labelledby="changeClassTitle">
+      <div class="class-modal-header">
+        <h2 id="changeClassTitle">Change Class</h2>
+        <button id="closeClassModalBtn" class="menu-trigger" onclick="closeClassModal()" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="class-modal-body">
+        <div class="selector-group-label">Select Your Board</div>
+        <div class="option-grid" id="boardGrid">
+          <button type="button" class="select-tile" data-board="ICSE" onclick="selectBoard('ICSE')">ICSE</button>
+          <button type="button" class="select-tile" data-board="CBSE" onclick="selectBoard('CBSE')">CBSE</button>
+        </div>
+
+        <div class="selector-group-label">Select Your Class</div>
+        <div class="option-grid" id="classGrid">
+          <button type="button" class="select-tile" data-class="6th" onclick="selectClass('6th')">6th</button>
+          <button type="button" class="select-tile" data-class="7th" onclick="selectClass('7th')">7th</button>
+          <button type="button" class="select-tile" data-class="8th" onclick="selectClass('8th')">8th</button>
+          <button type="button" class="select-tile" data-class="9th" onclick="selectClass('9th')">9th</button>
+          <button type="button" class="select-tile" data-class="10th" onclick="selectClass('10th')">10th</button>
+          <button type="button" class="select-tile" data-class="11th" onclick="selectClass('11th')">11th</button>
+          <button type="button" class="select-tile" data-class="12th" onclick="selectClass('12th')">12th</button>
+        </div>
+
+        <button type="button" class="btn-change-confirm" onclick="confirmClassSelection()">CHANGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERACTION LOGIC ================= -->
+  <script>
+    // >>> REPLACE WITH YOUR GMAIL ADDRESS <<<
+    const OWNER_GMAIL = "YOUR_GMAIL_HERE@gmail.com";
+
+    let savedBoard = localStorage.getItem("becules_board") || "";
+    let savedClass = localStorage.getItem("becules_class") || "";
+    let tempBoard = savedBoard;
+    let tempClass = savedClass;
+    let currentRoute = "home";
+    let isMandatoryGate = false;
+
+    function updateHeaderBadge() {
+      const label = document.getElementById("headerChooseText");
+      if (savedBoard && savedClass) {
+        label.textContent = `${savedBoard} · ${savedClass}`;
+      } else {
+        label.textContent = "Choose";
+      }
+
+      // Update tags on Last-Minute & Practice views
+      ["lastMinuteClassTag", "practiceClassTag"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (savedBoard && savedClass) {
+            el.style.display = "inline-block";
+            el.textContent = `${savedBoard} · Class ${savedClass}`;
+          } else {
+            el.style.display = "none";
+          }
+        }
+      });
+    }
+
+    function navigateTo(route) {
+      currentRoute = route;
+      document.querySelectorAll(".page-view").forEach(view => view.classList.remove("active"));
+      const target = document.getElementById(`view-${route}`);
+      if (target) {
+        target.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Enforce Class/Board popup on Last-Minute Prep & Practice if not chosen yet
+      if (route === "last-minute" || route === "practice") {
+        const contentBox = document.getElementById(
+          route === "last-minute" ? "lastMinuteContent" : "practiceContent"
+        );
+        if (!savedBoard || !savedClass) {
+          // Keep background blank until user picks Board & Class
+          contentBox.classList.add("hidden-until-chosen");
+          openClassModal(true);
+        } else {
+          contentBox.classList.remove("hidden-until-chosen");
+        }
+      }
+    }
+
+    function jumpToHomeSection(sectionId) {
+      navigateTo("home");
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    /* Drawer Controls */
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("navDrawer").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("navDrawer").classList.remove("open");
+    }
+
+    /* Class & Board Modal Controls */
+    function openClassModal(mandatory = false) {
+      isMandatoryGate = mandatory;
+      tempBoard = savedBoard;
+      tempClass = savedClass;
+      syncModalTiles();
+
+      // Hide close button if user hasn't picked a class yet on Last-Minute Prep
+      document.getElementById("closeClassModalBtn").style.visibility = mandatory ? "hidden" : "visible";
+      document.getElementById("classModalBackdrop").classList.add("open");
+    }
+
+    function closeClassModal() {
+      if (isMandatoryGate && (!savedBoard || !savedClass)) return;
+      document.getElementById("classModalBackdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "classModalBackdrop") {
+        closeClassModal();
+      }
+    }
+
+    function selectBoard(board) {
+      tempBoard = board;
+      syncModalTiles();
+    }
+
+    function selectClass(cls) {
+      tempClass = cls;
+      syncModalTiles();
+    }
+
+    function syncModalTiles() {
+      document.querySelectorAll("#boardGrid .select-tile").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.board === tempBoard);
+      });
+      document.querySelectorAll("#classGrid .select-tile").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.class === tempClass);
+      });
+    }
+
+    function confirmClassSelection() {
+      if (!tempBoard || !tempClass) {
+        alert("Please select both your Board (ICSE or CBSE) and your Class.");
+        return;
+      }
+      savedBoard = tempBoard;
+      savedClass = tempClass;
+      localStorage.setItem("becules_board", savedBoard);
+      localStorage.setItem("becules_class", savedClass);
+
+      updateHeaderBadge();
+      isMandatoryGate = false;
+      document.getElementById("classModalBackdrop").classList.remove("open");
+
+      // Reveal content on Last-Minute Prep / Practice now that selection is made
+      const lm = document.getElementById("lastMinuteContent");
+      const pr = document.getElementById("practiceContent");
+      if (lm) lm.classList.remove("hidden-until-chosen");
+      if (pr) pr.classList.remove("hidden-until-chosen");
+    }
+
+    /* Resource Submission directly through Gmail */
+    function updateFileLabel(input) {
+      const label = document.getElementById("resFileLabel");
+      if (input.files && input.files.length > 0) {
+        label.textContent = `Selected: ${input.files[0].name}`;
+      } else {
+        label.textContent = "Attach notes, PDF, or slides (optional)";
+      }
+    }
+
+    function handleResourceSubmit(event) {
+      event.preventDefault();
+      const title = document.getElementById("resTitle").value.trim();
+      const sender = document.getElementById("resSenderEmail").value.trim();
+      const fileInput = document.getElementById("resFile");
+      const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "No file pre-selected (please attach in Gmail)";
+
+      const subject = encodeURIComponent(`[Becules Resource Contribution] ${title}`);
+      const body = encodeURIComponent(
+        `Hi Becules Team,\n\n` +
+        `I would like to contribute study resources to Becules:\n\n` +
+        `• Material / Topic: ${title}\n` +
+        `• Contributor Email: ${sender}\n` +
+        `• Selected File: ${fileName}\n\n` +
+        `(If you selected a file, please attach it to this email before hitting Send.)\n\n` +
+        `Thanks!`
+      );
+
+      // Opens Gmail Web Compose directly in a new tab
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(OWNER_GMAIL)}&su=${subject}&body=${body}`;
+      window.open(gmailComposeUrl, "_blank");
+    }
+
+    // Initialize state on page load
+    updateHeaderBadge();
+  </script>
 </body>
 </html>
